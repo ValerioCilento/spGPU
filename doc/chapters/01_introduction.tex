@@ -1,0 +1,38 @@
+\chapter{Introduction}
+\label{chap:introduction}
+
+\section{Project Overview}
+
+\textbf{spGPU} is a custom 2D/2.5D Graphics Processing Unit implemented on an AMD Xilinx Zynq-7000 All-Programmable System-on-Chip (SoC) hosted on the Digilent PYNQ-Z1 development board (\texttt{xc7z020clg400-1}). The project explores hardware/software co-design for real-time raster graphics on resource-constrained FPGAs by combining a dual-core ARM Cortex-A9 Processing System (PS) with dedicated rasterization logic in Programmable Logic (PL).
+
+To enable direct architectural comparison and fair performance evaluation, spGPU is implemented in two fully aligned hardware variants:
+\begin{itemize}
+    \item \textbf{Single-Core (\texttt{spGPUs})}: instantiates one compute core (\texttt{spCORE}) writing to a unified full-screen $320 \times 240$ double-buffered Block RAM (BRAM) framebuffer with a 4-bit hardware Z-buffer.
+    \item \textbf{10-Core Tiled Multicore (\texttt{spGPU})}: scales execution to ten parallel \texttt{spCORE} units partitioned across ten horizontal $320 \times 24$ BRAM tiles, fed by a dynamic bounding-box instruction scheduler and per-core FIFOs.
+\end{itemize}
+Both variants expose an identical top-level VHDL entity interface (\texttt{spgpu}), execute the same 64-bit instruction set (\texttt{spISA}), share bit-identical geometric rasterization accelerators, and map to the exact same Vivado IP Integrator address space and interrupt lines. Consequently, identical bare-metal C binaries run unmodified on both bitstreams.
+
+
+\section{Languages and Toolchain}
+
+Table~\ref{tab:tools} summarizes the hardware description languages, embedded software stack, and EDA tools used across design, verification, synthesis, and board deployment.
+
+\begin{table}[htbp]
+\centering
+\caption{Languages and EDA/Software Toolchain Used in spGPU.}
+\label{tab:tools}
+\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Category} & \textbf{Language / Tool} & \textbf{Role in Project} \\
+\midrule
+Hardware RTL & VHDL (VHDL-93) & Synthesizable GPU cores, geometric accelerators, scheduler, BRAM framebuffer/tiles, HDMI TX, and AXI4-Stream bridge. \\
+Embedded Software & Bare-metal C & ARM Cortex-A9 driver library (\texttt{sp\_lib}), DMA transfers, interrupt handlers, and benchmark suite. \\
+FPGA Synthesis \& P\&R & AMD Xilinx Vivado 2023.1 & RTL synthesis, IP Integrator block design, placement, routing, static timing/power analysis, bitstream and XSA export. \\
+Software Build & Vitis 2023.1 Classic, \texttt{arm-none-eabi-gcc} (\texttt{-O2}), \texttt{bootgen} & Standalone BSP generation, optimized bare-metal compilation, JTAG debugging, and SD-card \texttt{BOOT.bin} packaging. \\
+RTL Verification & Vivado \texttt{xsim}, ModelSim/QuestaSim & Cycle-accurate unit and full-pipeline testbenches for accelerators, Z-buffer forwarding, scheduler backpressure, and HDMI timing. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+

@@ -10,9 +10,10 @@ package spPKG is
 
 	--============================================== CORE GENERICS =====================
 	constant INSTR_LENGTH   : integer := 64; 
-	constant N_opcode       : integer := 8;  
+	constant N_opcode        : integer := 8;  
 	constant N_color        : integer := 15; 
 	constant N_pixel        : integer := 9;  
+	constant N_z            : integer := 4;
 	constant N_Accelerators : integer := 6;  
 	--==================================================================================
 
@@ -23,31 +24,32 @@ package spPKG is
 	--==================================================================================
 
 	--=============================================== FRAMEBUFFER GENERICS =============
-	constant VIDEO_X     	: integer := 320; 
-    constant VIDEO_Y     	: integer := 240; 
     constant VIDEO_PIXEL    : integer := 9; 
+    constant TILE_X         : integer := 320;
+    constant TILE_Y         : integer := 24;
     --==================================================================================
 
-    --=====================================================VGA GENERICS=================
+    --=====================================================VGA GENERICS=================7
+    constant VIDEO_X        : integer := 640; 
+    constant VIDEO_Y        : integer := 480; 
     constant H_COORDINATE 	: integer := 640; 
     constant V_COORDINATE 	: integer := 480; 
     constant N_coordinates  : integer := 10; 
-    constant HF_PORCH      	: integer := 16; 
-    constant HB_PORCH      	: integer := 48; 
-    constant VF_PORCH      	: integer := 10; 
-    constant VB_PORCH      	: integer := 33; 
-    constant HSYNC         	: integer := 96; 
-    constant VSYNC         	: integer := 2;  
+    constant HF_PORCH       : integer := 16; 
+    constant HB_PORCH       : integer := 48; 
+    constant VF_PORCH       : integer := 10; 
+    constant VB_PORCH       : integer := 33; 
+    constant HSYNC          : integer := 96; 
+    constant VSYNC          : integer := 2;  
     --==================================================================================
 
     --============================================== SCHEDULER GENERICS ================
-	constant FIFO_DEPTH     : integer := 12; 
+	constant FIFO_DEPTH     : integer := 32; 
 	constant N_cores        : integer := 10;
     --==================================================================================
 
     --================================================= SP CUSTOM TYPES ================
-    -- I Tipi devono essere dichiarati PRIMA di usarli nelle costanti
-	type instr_isa   is (DRAWPIXEL, DRAWLINE, DRAWTRIANGLE, DRAWTRIANGLE_F, NOP, DRAWCIRCLE, DRAWCIRCLE_F, SETCOLOR, SWAP_BUFFERS);
+	type instr_isa   is (DRAWPIXEL, DRAWLINE, DRAWTRIANGLE, DRAWTRIANGLE_F, NOP, DRAWCIRCLE, DRAWCIRCLE_F, SETCOLOR, SWAP_BUFFERS, SETBACKGROUND);
 	type fsm_state 	 is (normal, drawing, halt);
 	type sch_state   is (request, schedule);
 	type y_tile_array_t is array (0 to N_cores - 1) of integer; 
@@ -64,8 +66,8 @@ package spPKG is
     function calc_y_tile_start return y_tile_array_t;
     --==================================================================================
 
-    -- ======================================= COSTANTI CALCOLATE TRAMITE FUNZIONE =====
-    constant Y_TILE_START : y_tile_array_t := calc_y_tile_start;
+    -- ======================================= COSTANTE DIFFERITA (DEFERRED CONSTANT) ==
+    constant Y_TILE_START : y_tile_array_t;
     -- =================================================================================
 
 end package;
@@ -88,12 +90,14 @@ package body spPKG is
 
     function calc_y_tile_start return y_tile_array_t is
         variable v_array : y_tile_array_t;
-        constant TILE_H  : integer := VIDEO_Y / N_cores;
+        constant TILE_H  : integer := TILE_Y; -- TILE_Y = 24 (240 / 10 = 24)
     begin
         for i in 0 to N_cores - 1 loop
             v_array(i) := i * TILE_H;
         end loop;
         return v_array;
     end function;
+
+    constant Y_TILE_START : y_tile_array_t := calc_y_tile_start;
 
 end package body;

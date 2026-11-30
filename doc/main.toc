@@ -1,0 +1,71 @@
+\contentsline {chapter}{\numberline {1}Introduction}{5}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Project Overview}{5}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Languages and Toolchain}{5}{section.1.2}%
+\contentsline {chapter}{\numberline {2}The spISA Instruction Set Architecture}{7}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Instruction Format Overview}{7}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Opcode Summary}{7}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Bitfield Encodings}{7}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Color Encoding and Expansion}{7}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Wireframe Triangle Handling}{9}{subsection.2.3.2}%
+\contentsline {chapter}{\numberline {3}Single-Core Microarchitecture}{10}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Top-Level Single-Core Organization}{10}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Core Control Flow and Accelerator Management}{10}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Output Clipping Unit}{11}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Hardware FPS Counter and VSYNC Synchronization}{12}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Performance Analyzer (\texttt {spANALYZER})}{12}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Hardware VSYNC Toggle and 60~Hz Interrupt}{12}{subsection.3.4.2}%
+\contentsline {chapter}{\numberline {4}Hardware Accelerators}{13}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Core Integration and Design Principles}{13}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Line Accelerator (\texttt {line\_acc.vhd})}{13}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Empty Circle Accelerator (\texttt {circle\_acc.vhd})}{14}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Filled Circle Accelerator (\texttt {filled\_circle\_acc.vhd})}{14}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Filled Triangle Accelerator (\texttt {edge\_fill\_top\_v2.vhd})}{15}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Edge Equations and Bounding Box}{15}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Top-Level FSM, Winding Invariance, and Throughput}{15}{subsection.4.5.2}%
+\contentsline {chapter}{\numberline {5}Framebuffer, Tiles, and Z-Buffer}{16}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Memory Organization and Multiplier-Free Addressing}{16}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Full-Screen Framebuffer vs.\ Horizontal Tiles}{16}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Double Buffering and Display Readout}{17}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Synchronous BRAM Z-Buffer and RAW Forwarding}{17}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Blocking Swap, Auto-Clear FSM, and Hardware Backpressure}{18}{section.5.5}%
+\contentsline {paragraph}{Blocking Backpressure Chain.}{19}{table.5.2}%
+\contentsline {chapter}{\numberline {6}Multi-Core Microarchitecture}{20}{chapter.6}%
+\contentsline {section}{\numberline {6.1}10-Core Tiled Architecture Overview}{20}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Spatial Partitioning and Contention-Free Writes}{20}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Output Scanline Multiplexer}{22}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Per-Tile Clipping in \texttt {spEXEC}}{22}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Global Swap Barrier and Lockstep Synchronization}{22}{section.6.5}%
+\contentsline {section}{\numberline {6.6}Architectural Trade-Off: Tile Locality vs.\ Accelerator Scope}{23}{section.6.6}%
+\contentsline {chapter}{\numberline {7}Dynamic Instruction Scheduler}{24}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Scheduler Structure and Per-Core FIFOs}{24}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Broadcast vs.\ Spatially Filtered Instructions}{24}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Combinational Vertical Bounding-Box Calculation}{25}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Two-Stage Pipelined FSM for 100 MHz Timing Closure}{25}{section.7.4}%
+\contentsline {section}{\numberline {7.5}Lossless FIFO-Full Backpressure}{26}{section.7.5}%
+\contentsline {chapter}{\numberline {8}CPU Interface: AXI4-Stream and DMA}{28}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Zynq PS--PL Communication Architecture}{28}{section.8.1}%
+\contentsline {section}{\numberline {8.2}AXI4-Stream Handshake Protocol}{29}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Hardware Bridge Implementation (\texttt {myaxistream\_1\_0})}{30}{section.8.3}%
+\contentsline {subsection}{\numberline {8.3.1}Two-State Synchronous FSM and Rising-Edge Detection}{30}{subsection.8.3.1}%
+\contentsline {subsection}{\numberline {8.3.2}Rising-Edge Re-Arming in Multicore and Single-Core Pipelines}{31}{subsection.8.3.2}%
+\contentsline {chapter}{\numberline {9}Software Stack and GPU API}{33}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Packed 64-Bit Instruction Unions (\texttt {sp\_lib.h})}{33}{section.9.1}%
+\contentsline {section}{\numberline {9.2}GPU Driver API Reference (\texttt {sp\_lib.c})}{34}{section.9.2}%
+\contentsline {chapter}{\numberline {10}Implementation Results and Benchmarks}{36}{chapter.10}%
+\contentsline {section}{\numberline {10.1}FPGA Resource Utilization}{36}{section.10.1}%
+\contentsline {section}{\numberline {10.2}Benchmark Methodology and Test Suite}{36}{section.10.2}%
+\contentsline {subsection}{\numberline {10.2.1}Measurement Methodology}{37}{subsection.10.2.1}%
+\contentsline {subsection}{\numberline {10.2.2}Benchmark Suite Overview}{37}{subsection.10.2.2}%
+\contentsline {section}{\numberline {10.3}Experimental FPS Results}{37}{section.10.3}%
+\contentsline {chapter}{\numberline {A}Vivado 2023.1 Project Setup Tutorial}{39}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Prerequisites and Board Preset Installation}{39}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Step 1: Project Creation}{39}{section.A.2}%
+\contentsline {section}{\numberline {A.3}Step 2: Adding VHDL-93 RTL Sources and Custom IP}{40}{section.A.3}%
+\contentsline {subsection}{\numberline {A.3.1}Synthesizable RTL File List (Multicore vs.\ Single-Core)}{40}{subsection.A.3.1}%
+\contentsline {subsection}{\numberline {A.3.2}Registering the Custom IP Repository (\texttt {myaxistream\_1\_0})}{41}{subsection.A.3.2}%
+\contentsline {section}{\numberline {A.4}Step 3: Creating the Block Design (\texttt {design\_1.bd})}{41}{section.A.4}%
+\contentsline {subsection}{\numberline {A.4.1}IP Block Configuration}{41}{subsection.A.4.1}%
+\contentsline {subsection}{\numberline {A.4.2}External Ports and Net Connections}{43}{subsection.A.4.2}%
+\contentsline {section}{\numberline {A.5}Step 4: Address Editor Map}{43}{section.A.5}%
+\contentsline {section}{\numberline {A.6}Step 5: Physical Constraints (\texttt {PYNQ-Z1\_C.xdc})}{43}{section.A.6}%
+\contentsline {section}{\numberline {A.7}Step 6: Wrapper, Bitstream, XSA Export, and OOC IP Cache}{44}{section.A.7}%
