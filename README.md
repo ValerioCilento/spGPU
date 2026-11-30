@@ -1,6 +1,6 @@
 # spGPU: A Tiled Multicore 2D/2.5D Graphics Processing Unit on FPGA
 
-**spGPU** (*Sapienza GPU*) is a custom, high-performance 2D/2.5D multicore graphics processor implemented on a **Xilinx Zynq-7000 SoC FPGA** (Digilent PYNQ-Z1). Designed from the ground up for the Digital System Programming (DSP) course at **Sapienza University of Rome** by **Valerio Cilento** and **Luca Filogna**, the architecture features spatial multicore parallelism, dedicated hardware rasterizers, on-chip distributed video memory with hardware Z-buffering, and a direct HDMI physical transmitter.
+**spGPU** (*scheduled-parallel GPU*) is a custom, high-performance 2D/2.5D multicore graphics processor implemented on a **Xilinx Zynq-7000 SoC FPGA** (Digilent PYNQ-Z1). Designed from the ground up for the Digital System Programming (DSP) course at **Sapienza University of Rome** by **Valerio Cilento** and **Luca Filogna**, the architecture features spatial multicore parallelism, dedicated hardware rasterizers, on-chip distributed video memory with hardware Z-buffering, and a direct HDMI physical transmitter.
 
 ---
 
